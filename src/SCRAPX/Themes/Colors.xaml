@@ -1,0 +1,84 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    mc:Ignorable="po">
+
+    <!-- ЦВЕТОВАЯ ПАЛИТРА SCRAPX. Все цвета интерфейса меняются только здесь. -->
+
+    <!-- Поверхности -->
+    <Color x:Key="Color.Bg">#0B0D10</Color>
+    <Color x:Key="Color.Sidebar">#0E1115</Color>
+    <Color x:Key="Color.Panel">#12151A</Color>
+    <Color x:Key="Color.Surface">#1A1D23</Color>
+    <Color x:Key="Color.SurfaceHover">#242932</Color>
+    <Color x:Key="Color.Border">#262A32</Color>
+    <Color x:Key="Color.BorderStrong">#363C47</Color>
+
+    <!-- Акцент -->
+    <Color x:Key="Color.Accent">#E8472B</Color>
+    <Color x:Key="Color.AccentHover">#F25A3E</Color>
+    <Color x:Key="Color.AccentPressed">#C73A21</Color>
+    <Color x:Key="Color.AccentTint">#2A1612</Color>
+
+    <!-- Текст -->
+    <Color x:Key="Color.TextPrimary">#F2F3F5</Color>
+    <Color x:Key="Color.TextSecondary">#8C929C</Color>
+    <Color x:Key="Color.TextMuted">#5E646E</Color>
+
+    <!-- Индикаторы влияния на производительность -->
+    <Color x:Key="Color.ImpactHigh">#EF4A38</Color>
+    <Color x:Key="Color.ImpactMedium">#F0A62B</Color>
+    <Color x:Key="Color.ImpactLow">#3DBA5F</Color>
+
+    <!-- Слайдеры -->
+    <Color x:Key="Color.DashBright">#D6D9DE</Color>
+    <Color x:Key="Color.DashDim">#3A3F48</Color>
+
+    <SolidColorBrush x:Key="Brush.Bg" Color="{StaticResource Color.Bg}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.Sidebar" Color="{StaticResource Color.Sidebar}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.Panel" Color="{StaticResource Color.Panel}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.SurfaceHover" Color="{StaticResource Color.SurfaceHover}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="{StaticResource Color.BorderStrong}" po:Freeze="True"/>
+
+    <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Accent}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.AccentHover" Color="{StaticResource Color.AccentHover}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.AccentPressed" Color="{StaticResource Color.AccentPressed}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.AccentTint" Color="{StaticResource Color.AccentTint}" po:Freeze="True"/>
+
+    <SolidColorBrush x:Key="Brush.TextPrimary" Color="{StaticResource Color.TextPrimary}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="{StaticResource Color.TextSecondary}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="{StaticResource Color.TextMuted}" po:Freeze="True"/>
+
+    <SolidColorBrush x:Key="Brush.ImpactHigh" Color="{StaticResource Color.ImpactHigh}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.ImpactMedium" Color="{StaticResource Color.ImpactMedium}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.ImpactLow" Color="{StaticResource Color.ImpactLow}" po:Freeze="True"/>
+
+    <!-- Сегментированная дорожка слайдера: чёрточки 7 px через 3 px. Пустая и заполненная части. -->
+    <DrawingBrush x:Key="Brush.DashBright" TileMode="Tile"
+                  Viewport="0,0,10,4" ViewportUnits="Absolute"
+                  Viewbox="0,0,10,4" ViewboxUnits="Absolute" po:Freeze="True">
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Brush="{StaticResource Color.DashBright}">
+                <GeometryDrawing.Geometry>
+                    <RectangleGeometry Rect="0,0,7,4"/>
+                </GeometryDrawing.Geometry>
+            </GeometryDrawing>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <DrawingBrush x:Key="Brush.DashDim" TileMode="Tile"
+                  Viewport="0,0,10,4" ViewportUnits="Absolute"
+                  Viewbox="0,0,10,4" ViewboxUnits="Absolute" po:Freeze="True">
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Brush="{StaticResource Color.DashDim}">
+                <GeometryDrawing.Geometry>
+                    <RectangleGeometry Rect="0,0,7,4"/>
+                </GeometryDrawing.Geometry>
+            </GeometryDrawing>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+</ResourceDictionary>

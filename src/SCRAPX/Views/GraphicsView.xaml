@@ -1,0 +1,147 @@
+<UserControl x:Class="SCRAPX.Views.GraphicsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:SCRAPX.Controls"
+             xmlns:vm="clr-namespace:SCRAPX.ViewModels">
+
+    <UserControl.Resources>
+        <!-- Цвет и значок индикатора влияния: один стиль на все строки -->
+        <Style x:Key="Impact.Icon" TargetType="ctl:IconView">
+            <Setter Property="Width" Value="22"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Foreground" Value="{StaticResource Brush.ImpactLow}"/>
+            <Setter Property="Data" Value="{StaticResource Icon.Gauge.Low}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Impact}" Value="Medium">
+                    <Setter Property="Foreground" Value="{StaticResource Brush.ImpactMedium}"/>
+                    <Setter Property="Data" Value="{StaticResource Icon.Gauge.Medium}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Impact}" Value="High">
+                    <Setter Property="Foreground" Value="{StaticResource Brush.ImpactHigh}"/>
+                    <Setter Property="Data" Value="{StaticResource Icon.Gauge.High}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="Impact.Text" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource Brush.ImpactLow}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Impact}" Value="Medium">
+                    <Setter Property="Foreground" Value="{StaticResource Brush.ImpactMedium}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Impact}" Value="High">
+                    <Setter Property="Foreground" Value="{StaticResource Brush.ImpactHigh}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="32,26,32,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и текущий профиль -->
+        <DockPanel Grid.Row="0">
+            <Border DockPanel.Dock="Right" Padding="14,7" CornerRadius="3"
+                    Background="{StaticResource Brush.AccentTint}"
+                    BorderBrush="{StaticResource Brush.Accent}" BorderThickness="1">
+                <TextBlock Text="{Binding ProfileStatusText}" Foreground="{StaticResource Brush.Accent}" FontWeight="Bold"/>
+            </Border>
+            <TextBlock Text="GRAPHICS OPTIMIZATION" Style="{StaticResource Text.Title}" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <!-- Пресеты + CONFIG INTERFACE -->
+        <Grid Grid.Row="1" Margin="0,22,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="GRAPHICS PRESET" Style="{StaticResource Text.Caption}" Margin="0,0,0,8"/>
+                <ItemsControl ItemsSource="{Binding Profiles}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:ProfileItemViewModel}">
+                            <Button Style="{StaticResource Button.Preset}" Margin="0,0,8,0"
+                                    Command="{Binding DataContext.SelectProfileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="24,0,0,0">
+                <TextBlock Text="CONFIG INTERFACE" Style="{StaticResource Text.Caption}" Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource Button.Outline}" Content="IMPORT .CFG" Command="{Binding ImportCommand}" Margin="0,0,8,0" Height="44"/>
+                    <Button Style="{StaticResource Button.Outline}" Content="EXPORT .CFG" Command="{Binding ExportCommand}" Margin="0,0,8,0" Height="44"/>
+                    <Button Style="{StaticResource Button.Outline}" Content="PRO PRESETS" Command="{Binding ProPresetsCommand}" Height="44"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Список настроек -->
+        <Border Grid.Row="2" Background="{StaticResource Brush.Panel}"
+                BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="4">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <ItemsControl ItemsSource="{Binding Settings}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:GraphicsSettingViewModel}">
+                            <Border BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="22,0" Height="62">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="230"/>
+                                        <ColumnDefinition Width="84"/>
+                                        <ColumnDefinition Width="*" MinWidth="120"/>
+                                        <ColumnDefinition Width="190"/>
+                                        <ColumnDefinition Width="1.4*" MinWidth="160"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="{StaticResource FontSize.Setting}"
+                                               FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" Foreground="{StaticResource Brush.Accent}"
+                                               FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <Slider Grid.Column="2" Style="{StaticResource Slider.Segmented}" Margin="8,0,24,0"
+                                            Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
+                                            SmallChange="{Binding Step}" LargeChange="{Binding Step}"
+                                            TickFrequency="{Binding Step}" IsSnapToTickEnabled="True"
+                                            Value="{Binding Value, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <ctl:IconView Style="{StaticResource Impact.Icon}"/>
+                                        <TextBlock Text="{Binding ImpactText}" Style="{StaticResource Impact.Text}"
+                                                   Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="4" Text="{Binding Description}" Style="{StaticResource Text.Secondary}"
+                                               TextWrapping="Wrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Нижняя панель -->
+        <DockPanel Grid.Row="3" Margin="0,18,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Style="{StaticResource Button.Outline}" Content="RESET" Command="{Binding ResetCommand}" Width="120" Margin="0,0,10,0"/>
+                <Button Style="{StaticResource Button.Accent}" Content="APPLY" Command="{Binding ApplyCommand}" Width="140"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ctl:IconView Data="{StaticResource Icon.InfoCircle}" Foreground="{StaticResource Brush.TextMuted}" Width="18" Height="18"/>
+                <TextBlock Text="SETTINGS APPLY TO CLIENT • NO RESTART REQUIRED" Style="{StaticResource Text.Caption}"
+                           Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>

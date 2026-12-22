@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SCRAPX</RootNamespace>
+    <AssemblyName>SCRAPX</AssemblyName>
+    <Version>0.1.0</Version>
+    <Product>SCRAPX</Product>
+
+    <!-- Лёгкость: меньше фоновых потоков и ресурсов -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- Графические ресурсы кладутся в Assets/ и подключаются автоматически -->
+  <ItemGroup>
+    <Resource Include="Assets\**\*.ttf;Assets\**\*.otf;Assets\**\*.png;Assets\**\*.jpg;Assets\**\*.ico" />
+  </ItemGroup>
+
+</Project>
