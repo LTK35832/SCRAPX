@@ -1,0 +1,57 @@
+name: Build SCRAPX
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Read version
+        shell: pwsh
+        run: |
+          $v = ([xml](Get-Content src/SCRAPX/SCRAPX.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          "VER=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish single-file (no .NET needed on target PC)
+        run: >
+          dotnet publish src/SCRAPX/SCRAPX.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true
+          -o out/standalone
+
+      - name: Publish framework-dependent (small, needs .NET 8 Desktop Runtime)
+        run: >
+          dotnet publish src/SCRAPX/SCRAPX.csproj -c Release -r win-x64 --self-contained false
+          -o out/light
+
+      - name: Package
+        shell: pwsh
+        run: |
+          Copy-Item out/standalone/SCRAPX.exe "SCRAPX_${env:VER}_standalone.exe"
+          Compress-Archive -Path out/light/* -DestinationPath "SCRAPX_${env:VER}_light.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SCRAPX_${{ env.VER }}
+          path: |
+            SCRAPX_${{ env.VER }}_standalone.exe
+            SCRAPX_${{ env.VER }}_light.zip
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: SCRAPX ${{ env.VER }}
+          files: |
+            SCRAPX_${{ env.VER }}_standalone.exe
+            SCRAPX_${{ env.VER }}_light.zip
