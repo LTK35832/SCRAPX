@@ -56,12 +56,15 @@
     <SolidColorBrush x:Key="Brush.ImpactMedium" Color="{StaticResource Color.ImpactMedium}" po:Freeze="True"/>
     <SolidColorBrush x:Key="Brush.ImpactLow" Color="{StaticResource Color.ImpactLow}" po:Freeze="True"/>
 
+    <SolidColorBrush x:Key="Brush.DashColorBright" Color="{StaticResource Color.DashBright}" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Brush.DashColorDim" Color="{StaticResource Color.DashDim}" po:Freeze="True"/>
+
     <!-- Сегментированная дорожка слайдера: чёрточки 7 px через 3 px. Пустая и заполненная части. -->
     <DrawingBrush x:Key="Brush.DashBright" TileMode="Tile"
                   Viewport="0,0,10,4" ViewportUnits="Absolute"
                   Viewbox="0,0,10,4" ViewboxUnits="Absolute" po:Freeze="True">
         <DrawingBrush.Drawing>
-            <GeometryDrawing Brush="{StaticResource Color.DashBright}">
+            <GeometryDrawing Brush="{StaticResource Brush.DashColorBright}">
                 <GeometryDrawing.Geometry>
                     <RectangleGeometry Rect="0,0,7,4"/>
                 </GeometryDrawing.Geometry>
@@ -73,7 +76,7 @@
                   Viewport="0,0,10,4" ViewportUnits="Absolute"
                   Viewbox="0,0,10,4" ViewboxUnits="Absolute" po:Freeze="True">
         <DrawingBrush.Drawing>
-            <GeometryDrawing Brush="{StaticResource Color.DashDim}">
+            <GeometryDrawing Brush="{StaticResource Brush.DashColorDim}">
                 <GeometryDrawing.Geometry>
                     <RectangleGeometry Rect="0,0,7,4"/>
                 </GeometryDrawing.Geometry>
