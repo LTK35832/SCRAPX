@@ -9,6 +9,12 @@ namespace SCRAPX;
 
 public partial class App : Application
 {
+    public App()
+    {
+        // Ловит и ошибки загрузки XAML до запуска окна: иначе программа закрылась бы молча.
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => ReportCrash(e.ExceptionObject as Exception);
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -24,20 +30,25 @@ public partial class App : Application
 
     private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
+        ReportCrash(e.Exception);
+        e.Handled = true;
+    }
+
+    private static void ReportCrash(Exception? exception)
+    {
         string? logPath = null;
         try
         {
             string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SCRAPX");
             Directory.CreateDirectory(dir);
             logPath = Path.Combine(dir, "crash.log");
-            File.AppendAllText(logPath, $"[{DateTime.Now:u}] {e.Exception}{Environment.NewLine}");
+            File.AppendAllText(logPath, $"[{DateTime.Now:u}] {exception}{Environment.NewLine}");
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
 
         MessageBox.Show(
-            $"SCRAPX encountered an unexpected error.\n\n{e.Exception.Message}" + (logPath is null ? "" : $"\n\nDetails: {logPath}"),
+            $"SCRAPX encountered an unexpected error.\n\n{exception?.Message}" + (logPath is null ? "" : $"\n\nDetails: {logPath}"),
             "SCRAPX", MessageBoxButton.OK, MessageBoxImage.Error);
-        e.Handled = true;
     }
 }
