@@ -8,11 +8,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>SCRAPX</RootNamespace>
     <AssemblyName>SCRAPX</AssemblyName>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Product>SCRAPX</Product>
 
     <!-- Лёгкость: меньше фоновых потоков и ресурсов -->
-    <InvariantGlobalization>true</InvariantGlobalization>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <DebugType>none</DebugType>
