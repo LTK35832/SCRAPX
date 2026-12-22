@@ -303,4 +303,124 @@
         </Setter>
     </Style>
 
+    <!-- ===== Полоса прогресса дропа ===== -->
+    <Style x:Key="ProgressBar.Drop" TargetType="ProgressBar">
+        <Setter Property="Minimum" Value="0"/>
+        <Setter Property="Maximum" Value="100"/>
+        <Setter Property="Height" Value="4"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid>
+                        <Border x:Name="PART_Track" Background="{StaticResource Brush.Border}" CornerRadius="2"/>
+                        <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
+                                Background="{StaticResource Brush.Accent}" CornerRadius="2"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Переключатель ВКЛ/ВЫКЛ ===== -->
+    <Style x:Key="ToggleButton.Switch" TargetType="ToggleButton">
+        <Setter Property="Width" Value="44"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Track" CornerRadius="11" Background="{StaticResource Brush.BorderStrong}">
+                        <Ellipse x:Name="Knob" Width="16" Height="16" Fill="{StaticResource Brush.TextPrimary}"
+                                 HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Track" Property="Background" Value="{StaticResource Brush.Accent}"/>
+                            <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                            <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Кнопка привязки аккаунта (с двумя строками текста) ===== -->
+    <Style x:Key="Button.Account" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Height" Value="46"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" Background="{StaticResource Brush.Surface}" Padding="14,0"
+                            BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="4">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <Ellipse x:Name="Dot" Width="7" Height="7" Fill="{StaticResource Brush.TextMuted}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding StatusText}" Style="{StaticResource Text.Caption}" Margin="6,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsLinked}" Value="True">
+                            <Setter TargetName="Dot" Property="Fill" Value="{StaticResource Brush.ImpactLow}"/>
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceHover}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.BorderStrong}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Кнопка действия у дропа: CLAIM / IN PROGRESS / CLAIMED ===== -->
+    <Style x:Key="Button.DropAction" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Font.Main}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+        <Setter Property="Width" Value="150"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" Background="{StaticResource Brush.SurfaceHover}"
+                            BorderBrush="{StaticResource Brush.BorderStrong}" BorderThickness="1" CornerRadius="3">
+                        <TextBlock Text="{Binding ButtonText}" Foreground="{TemplateBinding Foreground}"
+                                   FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="Ready">
+                            <Setter Property="IsHitTestVisible" Value="True"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.Accent}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Accent}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding State}" Value="Claimed">
+                            <Setter Property="Foreground" Value="{StaticResource Brush.ImpactLow}"/>
+                            <Setter TargetName="Root" Property="Background" Value="#14261B"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="#1F3D2A"/>
+                        </DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding State}" Value="Ready"/>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.AccentHover}"/>
+                        </MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

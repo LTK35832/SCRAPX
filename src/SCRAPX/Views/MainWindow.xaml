@@ -19,6 +19,9 @@
         <DataTemplate DataType="{x:Type vm:GraphicsViewModel}">
             <views:GraphicsView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DropsViewModel}">
+            <views:DropsView/>
+        </DataTemplate>
     </Window.Resources>
 
     <Border x:Name="WindowRoot" BorderBrush="{StaticResource Brush.Border}" BorderThickness="1">

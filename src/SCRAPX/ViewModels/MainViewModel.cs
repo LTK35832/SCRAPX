@@ -16,16 +16,17 @@ public sealed class MainViewModel : ObservableObject
     private NavItemViewModel? _activeItem;
     private object? _currentSection;
 
-    public MainViewModel(INotificationService notifications, Func<GraphicsViewModel> graphicsFactory)
+    public MainViewModel(INotificationService notifications, Func<GraphicsViewModel> graphicsFactory, Func<DropsViewModel> dropsFactory)
     {
         Notification = notifications ?? throw new ArgumentNullException(nameof(notifications));
         ArgumentNullException.ThrowIfNull(graphicsFactory);
+        ArgumentNullException.ThrowIfNull(dropsFactory);
 
         NavItems = new List<NavItemViewModel>
         {
             new("graphics", "GRAPHICS", "Icon.Graphics", () => graphicsFactory()),
             new("binds", "BINDS", "Icon.Binds"),
-            new("drops", "DROPS", "Icon.Drops"),
+            new("drops", "DROPS", "Icon.Drops", () => dropsFactory()),
             new("raid", "RAID CALC", "Icon.RaidCalc"),
             new("tweaks", "TWEAKS", "Icon.Tweaks"),
             new("info", "INFO", "Icon.Info"),

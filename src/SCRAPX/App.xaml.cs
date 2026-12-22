@@ -23,7 +23,11 @@ public partial class App : Application
         // Простая ручная сборка зависимостей: для текущего размера проекта DI-контейнер не нужен.
         var notifications = new NotificationService();
         var profiles = new DemoGraphicsProfileProvider();
-        var main = new MainViewModel(notifications, () => new GraphicsViewModel(profiles, notifications));
+        var drops = new DemoDropsProvider();
+        var main = new MainViewModel(
+            notifications,
+            () => new GraphicsViewModel(profiles, notifications),
+            () => new DropsViewModel(drops, notifications));
 
         new MainWindow(main).Show();
     }

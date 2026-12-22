@@ -1,4 +1,4 @@
-# SCRAPX 0.1.0 (этап 1)
+# SCRAPX 0.2.0
 
 Нативная утилита для игроков RUST: C# / .NET 8 / WPF / MVVM, без WebView и Electron.
 
