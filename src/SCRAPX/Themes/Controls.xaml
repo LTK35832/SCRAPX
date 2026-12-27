@@ -27,12 +27,20 @@
     <!-- ===== Пункт бокового меню ===== -->
     <Style x:Key="Button.Nav" TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}"/>
-        <Setter Property="FontFamily" Value="{StaticResource Font.Main}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Main}"/>
         <Setter Property="FontSize" Value="{StaticResource FontSize.Setting}"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Height" Value="46"/>
+        <Style.Triggers>
+            <!-- Раздел ещё в разработке: серый пункт, подсказка вместо перехода -->
+            <DataTrigger Binding="{Binding IsImplemented}" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}"/>
+                <Setter Property="Opacity" Value="0.6"/>
+                <Setter Property="ToolTip" Value="IN DEVELOPMENT"/>
+            </DataTrigger>
+        </Style.Triggers>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -136,7 +144,7 @@
     <!-- ===== Кнопка пресета (выбранная подсвечивается акцентом) ===== -->
     <Style x:Key="Button.Preset" TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}"/>
-        <Setter Property="FontFamily" Value="{StaticResource Font.Main}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Main}"/>
         <Setter Property="FontSize" Value="{StaticResource FontSize.Body}"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -170,7 +178,7 @@
     <!-- ===== Контурная кнопка (IMPORT / EXPORT / RESET) ===== -->
     <Style x:Key="Button.Outline" TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}"/>
-        <Setter Property="FontFamily" Value="{StaticResource Font.Main}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Main}"/>
         <Setter Property="FontSize" Value="{StaticResource FontSize.Body}"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -381,7 +389,7 @@
     <!-- ===== Кнопка действия у дропа: CLAIM / IN PROGRESS / CLAIMED ===== -->
     <Style x:Key="Button.DropAction" TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}"/>
-        <Setter Property="FontFamily" Value="{StaticResource Font.Main}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Main}"/>
         <Setter Property="FontSize" Value="{StaticResource FontSize.Small}"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Focusable" Value="False"/>
@@ -588,7 +596,7 @@
     <Style x:Key="TextBox.Search" TargetType="TextBox">
         <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}"/>
         <Setter Property="CaretBrush" Value="{StaticResource Brush.TextPrimary}"/>
-        <Setter Property="FontFamily" Value="{StaticResource Font.Main}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Main}"/>
         <Setter Property="FontSize" Value="{StaticResource FontSize.Body}"/>
         <Setter Property="Height" Value="40"/>
         <Setter Property="Template">

@@ -42,6 +42,32 @@ public sealed class DemoBindingsProvider : IBindingsProvider
         new("slot4", "SLOT 4", "HOTBAR", "+slot4"),
         new("slot5", "SLOT 5", "HOTBAR", "+slot5"),
         new("slot6", "SLOT 6", "HOTBAR", "+slot6"),
+
+        // Осмотр и подбор. Команды ниже взяты из сообщества и ещё не проверены на этой версии игры.
+        new("altlook", "ALT LOOK", "LOOK & LOOT", "+altlook",
+            "Free look: rotate the camera around your character without turning the aim. Put it on any other key to replace ALT. UNVERIFIED."),
+        new("altlook_loot", "ALT LOOK + HOVER LOOT", "LOOK & LOOT", "+hoverloot;+altlook",
+            "Free look together with loot-under-cursor, with one key. UNVERIFIED."),
+        new("altlook_attack", "ALT LOOK + FIRE", "LOOK & LOOT", "+altlook;+attack",
+            "Free look together with auto-fire on one key. Be careful: it shoots while you look around. UNVERIFIED."),
+        new("hoverloot", "HOVER LOOT", "LOOK & LOOT", "+hoverloot",
+            "Pick up the item under the cursor without opening the loot window. UNVERIFIED."),
+
+        // Консольные команды (те же, что вводятся в F1). Нажатие выполняет команду мгновенно.
+        new("kill", "SUICIDE", "CONSOLE", "kill",
+            "Instantly kills your character, the fastest way to respawn (stuck, bugged, or on the way to a bed). One accidental press means death, so use a key you will not hit by mistake."),
+        new("disconnect", "DISCONNECT", "CONSOLE", "disconnect",
+            "Leaves the current server and returns to the main menu."),
+        new("quit", "QUIT GAME", "CONSOLE", "quit",
+            "Closes the game immediately. Avoid putting it next to keys you press often."),
+        new("clear", "CLEAR CONSOLE", "CONSOLE", "clear",
+            "Clears the F1 console window."),
+        new("perf_on", "FPS COUNTER ON", "CONSOLE", "perf 1",
+            "Shows the FPS and performance counter."),
+        new("perf_off", "FPS COUNTER OFF", "CONSOLE", "perf 0",
+            "Hides the FPS and performance counter."),
+        new("writecfg", "SAVE SETTINGS", "CONSOLE", "global.writecfg",
+            "Saves current console settings to the config file right away so they survive a game restart. UNVERIFIED."),
     };
 
     public IReadOnlyDictionary<string, string> DefaultBindings { get; } = new Dictionary<string, string>

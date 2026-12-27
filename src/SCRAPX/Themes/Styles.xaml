@@ -3,7 +3,7 @@
 
     <!-- Базовые стили текста. Шрифт задаётся один раз через Font.Main. -->
     <Style TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource Font.Main}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Main}"/>
         <Setter Property="FontSize" Value="{StaticResource FontSize.Body}"/>
         <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}"/>
         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>

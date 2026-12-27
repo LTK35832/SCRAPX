@@ -21,4 +21,4 @@ public sealed record BindInput(
     string? Shape = null);
 
 /// <summary>Действие игры, которое можно повесить на клавишу.</summary>
-public sealed record BindAction(string Id, string Name, string Category, string Command);
+public sealed record BindAction(string Id, string Name, string Category, string Command, string Description = "");

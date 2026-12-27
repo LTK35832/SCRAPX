@@ -4,7 +4,7 @@
         xmlns:ctl="clr-namespace:SCRAPX.Controls"
         xmlns:vm="clr-namespace:SCRAPX.ViewModels"
         xmlns:views="clr-namespace:SCRAPX.Views"
-        Title="SCRAPX" Width="1344" Height="768" MinWidth="1100" MinHeight="640"
+        Title="{Binding WindowTitle}" Width="1344" Height="768" MinWidth="1100" MinHeight="640"
         Background="{StaticResource Brush.Bg}"
         WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
@@ -27,6 +27,9 @@
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:DropsViewModel}">
             <views:DropsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TweaksViewModel}">
+            <views:TweaksView/>
         </DataTemplate>
     </Window.Resources>
 
@@ -103,13 +106,13 @@
 
                         <!-- Нижние кнопки: заглушки -->
                         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,18">
-                            <Button Style="{StaticResource Button.Icon}" Command="{Binding ShowStubCommand}" ToolTip="Settings (not available yet)" Margin="0,0,8,0">
+                            <Button Style="{StaticResource Button.Icon}" Command="{Binding ShowStubCommand}" ToolTip="Settings (in development)" Opacity="0.45" Margin="0,0,8,0">
                                 <ctl:IconView Data="{StaticResource Icon.Settings}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                             </Button>
-                            <Button Style="{StaticResource Button.Icon}" Command="{Binding ShowStubCommand}" ToolTip="Language (not available yet)" Margin="0,0,8,0">
+                            <Button Style="{StaticResource Button.Icon}" Command="{Binding ShowStubCommand}" ToolTip="Language (in development)" Opacity="0.45" Margin="0,0,8,0">
                                 <ctl:IconView Data="{StaticResource Icon.Language}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                             </Button>
-                            <Button Style="{StaticResource Button.Icon}" Command="{Binding ShowStubCommand}" ToolTip="Theme (not available yet)">
+                            <Button Style="{StaticResource Button.Icon}" Command="{Binding ShowStubCommand}" ToolTip="Theme (in development)" Opacity="0.45">
                                 <ctl:IconView Data="{StaticResource Icon.Theme}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                             </Button>
                         </StackPanel>
@@ -119,6 +122,10 @@
                 <!-- Рабочая область + уведомление -->
                 <Grid Grid.Column="1" Background="{StaticResource Brush.Bg}"
                       WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Grid.Resources>
+                        <!-- В рабочей области читаемый шрифт. Фирменный SCRAPX Display остаётся в меню и шапке. -->
+                        <FontFamily x:Key="Font.Main">Bahnschrift, Segoe UI</FontFamily>
+                    </Grid.Resources>
                     <ContentControl Content="{Binding CurrentSection}" Focusable="False"/>
 
                     <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,24"

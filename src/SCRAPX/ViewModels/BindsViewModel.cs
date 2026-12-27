@@ -66,7 +66,10 @@ public sealed class BindsViewModel : ObservableObject
 
     public string SelectedHint => _selected is null
         ? "CLICK A KEY OR A MOUSE BUTTON ABOVE, THEN PICK AN ACTION"
-        : _selected.IsBound ? $"CURRENT ACTION: {_selected.ActionName}" : "NOT BOUND • PICK AN ACTION BELOW";
+        : _selected.IsBound ? $"CURRENT ACTION: {_selected.ActionName} • {_selected.Action!.Command}" : "NOT BOUND • PICK AN ACTION BELOW";
+
+    /// <summary>Описание назначенного на выбранную клавишу действия (пусто, если ничего не назначено).</summary>
+    public string SelectedDescription => _selected?.Action?.Description ?? "";
 
     public bool IsModified => _isModified;
 
@@ -142,6 +145,7 @@ public sealed class BindsViewModel : ObservableObject
         OnPropertyChanged(nameof(HasSelection));
         OnPropertyChanged(nameof(SelectedTitle));
         OnPropertyChanged(nameof(SelectedHint));
+        OnPropertyChanged(nameof(SelectedDescription));
         OnPropertyChanged(nameof(IsModified));
         OnPropertyChanged(nameof(BoundCount));
         OnPropertyChanged(nameof(SummaryText));

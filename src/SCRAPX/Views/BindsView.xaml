@@ -100,12 +100,14 @@
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{Binding SelectedTitle}" FontWeight="Normal" FontSize="{StaticResource FontSize.Setting}"/>
                 <TextBlock Text="{Binding SelectedHint}" Style="{StaticResource Text.Caption}" Margin="0,3,0,0"/>
+                <TextBlock Text="{Binding SelectedDescription}" Style="{StaticResource Text.Secondary}" FontSize="{StaticResource FontSize.Small}"
+                           TextWrapping="Wrap" TextTrimming="None" MaxWidth="560" Margin="0,3,0,0"/>
             </StackPanel>
         </DockPanel>
 
         <!-- Действия по категориям -->
         <Border Grid.Row="3" Background="{StaticResource Brush.Panel}" BorderBrush="{StaticResource Brush.Border}"
-                BorderThickness="1" CornerRadius="4" Padding="18,10,18,2" MaxHeight="170">
+                BorderThickness="1" CornerRadius="4" Padding="18,10,18,2" MaxHeight="190">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <ItemsControl ItemsSource="{Binding ActionGroups}" Focusable="False">
                     <ItemsControl.ItemTemplate>
@@ -121,7 +123,7 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate DataType="{x:Type vm:BindActionViewModel}">
-                                            <Button Style="{StaticResource Button.Chip}"
+                                            <Button Style="{StaticResource Button.Chip}" ToolTip="{Binding Tooltip}"
                                                     Command="{Binding DataContext.AssignCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}"/>
                                         </DataTemplate>

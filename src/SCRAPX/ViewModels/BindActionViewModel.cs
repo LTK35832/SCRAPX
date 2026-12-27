@@ -17,6 +17,13 @@ public sealed class BindActionViewModel : ObservableObject
 
     public string Name => Action.Name;
 
+    public string Description => Action.Description;
+
+    /// <summary>Подсказка при наведении: имя, команда игры и описание.</summary>
+    public string Tooltip => string.IsNullOrEmpty(Action.Description)
+        ? $"{Action.Name}\n{Action.Command}"
+        : $"{Action.Name}\n{Action.Command}\n\n{Action.Description}";
+
     public bool IsCurrent
     {
         get => _isCurrent;

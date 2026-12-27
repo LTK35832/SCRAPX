@@ -8,5 +8,8 @@ public static class AppInfo
     public static string Version { get; } =
         Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0.1.0";
 
-    public static string DisplayVersion => "v" + Version;
+    /// <summary>Стадия разработки. До выпуска 1.0 программа считается бета-версией; снять метку — только по решению владельца проекта.</summary>
+    public const string Stage = "BETA";
+
+    public static string DisplayVersion => "v" + Version + " " + Stage;
 }

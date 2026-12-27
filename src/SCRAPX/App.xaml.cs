@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Threading;
 using SCRAPX.Infrastructure;
 using SCRAPX.Services;
+using SCRAPX.Services.Game;
 using SCRAPX.Services.Browser;
 using SCRAPX.ViewModels;
 using SCRAPX.Views;
@@ -34,7 +35,8 @@ public partial class App : Application
             () => new GraphicsViewModel(profiles, notifications),
             () => new DropsViewModel(drops, accounts, notifications),
             () => new BindsViewModel(bindings, notifications),
-            () => new ServersViewModel(servers, notifications));
+            () => new ServersViewModel(servers, notifications),
+            () => new TweaksViewModel(new GameConfigService(new GameRunningProbe(), AppPaths.DataDir), GameConfigService.FindCfgDirectory, notifications));
 
         new MainWindow(main).Show();
     }
