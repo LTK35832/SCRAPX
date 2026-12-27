@@ -33,14 +33,6 @@
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Height" Value="46"/>
-        <Style.Triggers>
-            <!-- Раздел ещё в разработке: серый пункт, подсказка вместо перехода -->
-            <DataTrigger Binding="{Binding IsImplemented}" Value="False">
-                <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}"/>
-                <Setter Property="Opacity" Value="0.6"/>
-                <Setter Property="ToolTip" Value="IN DEVELOPMENT"/>
-            </DataTrigger>
-        </Style.Triggers>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -71,6 +63,14 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <!-- Раздел ещё в разработке: серый пункт, подсказка вместо перехода -->
+            <DataTrigger Binding="{Binding IsImplemented}" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}"/>
+                <Setter Property="Opacity" Value="0.6"/>
+                <Setter Property="ToolTip" Value="IN DEVELOPMENT"/>
+            </DataTrigger>
+    </Style.Triggers>
     </Style>
 
     <!-- ===== Квадратная кнопка с иконкой (нижняя панель меню) ===== -->
