@@ -22,5 +22,8 @@
   <ItemGroup>
     <Resource Include="Assets\**\*.ttf;Assets\**\*.otf;Assets\**\*.png;Assets\**\*.jpg;Assets\**\*.ico" />
   </ItemGroup>
-
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
 </Project>
