@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        ШРИФТЫ SCRAPX.
+        Основной шрифт: SCRAPX Display (Assets/Fonts/SCRAPX-Display.ttf). В нём только латиница, цифры и часть знаков.
+        Символы, которых нет в шрифте (например «•»), WPF берёт из следующего шрифта списка: Bahnschrift, затем Segoe UI.
+        Кириллицы в шрифте нет, поэтому русский текст будет набираться запасным шрифтом. Сейчас интерфейс только на английском.
+
+        Как подключить собственный шрифт:
+          1. Положите файл .ttf/.otf в папку Assets/Fonts (он подключится в сборку автоматически).
+          2. Замените значение ниже, например:
+             pack://application:,,,/Assets/Fonts/#Имя шрифта, Bahnschrift, Segoe UI
+          Если в вашем шрифте нет каких-то символов (например, кириллицы), WPF возьмёт их
+          из следующего шрифта списка.
+    -->
+    <FontFamily x:Key="Font.Main">/Assets/Fonts/#SCRAPX Display, Bahnschrift, Segoe UI</FontFamily>
+
+    <!-- Размеры текста -->
+    <system:Double xmlns:system="clr-namespace:System;assembly=mscorlib" x:Key="FontSize.Small">12</system:Double>
+    <system:Double xmlns:system="clr-namespace:System;assembly=mscorlib" x:Key="FontSize.Body">14</system:Double>
+    <system:Double xmlns:system="clr-namespace:System;assembly=mscorlib" x:Key="FontSize.Setting">15</system:Double>
+    <system:Double xmlns:system="clr-namespace:System;assembly=mscorlib" x:Key="FontSize.Title">22</system:Double>
+
+</ResourceDictionary>

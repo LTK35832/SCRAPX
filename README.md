@@ -1,4 +1,4 @@
-# SCRAPX 0.5.0
+# SCRAPX 0.5.3 BETA
 
 A native Windows utility for RUST players. Built with C# / .NET 8 / WPF / MVVM. No WebView, no Electron.
 
