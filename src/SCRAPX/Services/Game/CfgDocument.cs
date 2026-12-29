@@ -71,6 +71,14 @@ public sealed class CfgDocument
         return changed;
     }
 
+    /// <summary>Удаляет все строки команды (игра вернёт своё значение по умолчанию). Возвращает true, если файл изменился.</summary>
+    public bool Remove(string command)
+    {
+        if (string.IsNullOrWhiteSpace(command) || command.Any(char.IsWhiteSpace) || command.Contains('"'))
+            throw new ArgumentException("Invalid command name.", nameof(command));
+        return _lines.RemoveAll(l => TryParseLine(l, out string name, out _, out _) && Same(name, command)) > 0;
+    }
+
     public override string ToString()
     {
         string text = string.Join(_newLine, _lines);

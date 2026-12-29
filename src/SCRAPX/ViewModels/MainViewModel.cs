@@ -16,10 +16,11 @@ public sealed class MainViewModel : ObservableObject
     private NavItemViewModel? _activeItem;
     private object? _currentSection;
 
-    public MainViewModel(INotificationService notifications, Func<GraphicsViewModel> graphicsFactory, Func<DropsViewModel> dropsFactory, Func<BindsViewModel> bindsFactory, Func<ServersViewModel> serversFactory, Func<TweaksViewModel> tweaksFactory)
+    public MainViewModel(INotificationService notifications, Func<GraphicsViewModel> graphicsFactory, Func<OptimizationViewModel> optimizationFactory, Func<DropsViewModel> dropsFactory, Func<BindsViewModel> bindsFactory, Func<ServersViewModel> serversFactory, Func<TweaksViewModel> tweaksFactory)
     {
         Notification = notifications ?? throw new ArgumentNullException(nameof(notifications));
         ArgumentNullException.ThrowIfNull(graphicsFactory);
+        ArgumentNullException.ThrowIfNull(optimizationFactory);
         ArgumentNullException.ThrowIfNull(dropsFactory);
         ArgumentNullException.ThrowIfNull(bindsFactory);
         ArgumentNullException.ThrowIfNull(serversFactory);
@@ -28,6 +29,7 @@ public sealed class MainViewModel : ObservableObject
         NavItems = new List<NavItemViewModel>
         {
             new("graphics", "GRAPHICS", "Icon.Graphics", () => graphicsFactory()),
+            new("optimization", "OPTIMIZATION", "Icon.Optimization", () => optimizationFactory()),
             new("binds", "BINDS", "Icon.Binds", () => bindsFactory()),
             new("drops", "DROPS", "Icon.Drops", () => dropsFactory()),
             new("raid", "RAID CALC", "Icon.RaidCalc"),

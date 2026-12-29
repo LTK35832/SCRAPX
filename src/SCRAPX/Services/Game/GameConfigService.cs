@@ -116,10 +116,10 @@ public sealed class GameConfigService
     }
 
     /// <summary>
-    /// Применяет значения к файлу: создаёт резервную копию, меняет только указанные команды.
+    /// Применяет значения к файлу: создаёт резервную копию, меняет только указанные команды (значение null удаляет строку команды).
     /// Если игра запущена, ничего не пишет (игра перезаписывает cfg при выходе).
     /// </summary>
-    public ConfigApplyResult Apply(string cfgDir, string fileName, IReadOnlyDictionary<string, string> values)
+    public ConfigApplyResult Apply(string cfgDir, string fileName, IReadOnlyDictionary<string, string?> values)
     {
         if (!Directory.Exists(cfgDir))
             throw new CfgFolderNotFoundException();
@@ -133,7 +133,7 @@ public sealed class GameConfigService
         int changed = 0, unchanged = 0;
         foreach (var (command, value) in values)
         {
-            if (doc.Set(command, value)) changed++; else unchanged++;
+            if ((value is null ? doc.Remove(command) : doc.Set(command, value))) changed++; else unchanged++;
         }
         if (changed == 0)
             return new ConfigApplyResult(0, unchanged, null);

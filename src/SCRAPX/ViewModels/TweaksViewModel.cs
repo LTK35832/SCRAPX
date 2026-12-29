@@ -10,7 +10,7 @@ namespace SCRAPX.ViewModels;
 /// Вкладка TWEAKS. Записывает консольные команды в client.cfg до входа в игру.
 /// Перед записью делается резервная копия вне папки игры; при запущенной игре запись отклоняется.
 /// </summary>
-public sealed class TweaksViewModel : ObservableObject
+public class TweaksViewModel : ObservableObject
 {
     public const string ConfigFile = "client.cfg";
 
@@ -20,13 +20,23 @@ public sealed class TweaksViewModel : ObservableObject
     private string? _cfgDir;
     private bool _isModified;
 
+    private readonly string _title;
+    private readonly string _subtitle;
+
     public TweaksViewModel(GameConfigService service, Func<string?> findCfgDir, INotificationService notifications)
+        : this(service, findCfgDir, notifications, "TWEAKS", "SETTINGS ARE WRITTEN TO client.cfg BEFORE YOU START THE GAME", null)
     {
+    }
+
+    protected TweaksViewModel(GameConfigService service, Func<string?> findCfgDir, INotificationService notifications, string title, string subtitle, Func<Action, IReadOnlyList<TweakViewModel>>? tweakFactory)
+    {
+        _title = title;
+        _subtitle = subtitle;
         _service = service ?? throw new ArgumentNullException(nameof(service));
         _findCfgDir = findCfgDir ?? throw new ArgumentNullException(nameof(findCfgDir));
         _notifications = notifications ?? throw new ArgumentNullException(nameof(notifications));
 
-        Tweaks = new List<TweakViewModel>
+        Tweaks = tweakFactory is not null ? tweakFactory(MarkModified) : new List<TweakViewModel>
         {
             new("FAST ALT",
                 "Removes the smooth camera return after you release ALT (free look). The camera snaps back to the aim direction at once. Turn it off to get the game default back.",
@@ -48,9 +58,9 @@ public sealed class TweaksViewModel : ObservableObject
 
     public ICommand ReloadCommand { get; }
 
-    public string Title => "TWEAKS";
+    public string Title => _title;
 
-    public string Subtitle => "SETTINGS ARE WRITTEN TO client.cfg BEFORE YOU START THE GAME";
+    public string Subtitle => _subtitle;
 
     public bool IsGameFolderFound => _cfgDir is not null;
 
@@ -65,7 +75,7 @@ public sealed class TweaksViewModel : ObservableObject
     public string SummaryText => _isModified ? "MODIFIED • NOT SAVED" : "NO CHANGES";
 
     /// <summary>Значения для записи: команда → значение.</summary>
-    public IReadOnlyDictionary<string, string> CurrentValues => Tweaks.ToDictionary(t => t.Command, t => t.Value);
+    public IReadOnlyDictionary<string, string?> CurrentValues => Tweaks.Where(t => t.NeedsWrite).ToDictionary(t => t.Command, t => t.Value);
 
     private void MarkModified()
     {
@@ -121,6 +131,8 @@ public sealed class TweaksViewModel : ObservableObject
         try
         {
             ConfigApplyResult result = _service.Apply(_cfgDir, ConfigFile, CurrentValues);
+            foreach (TweakViewModel t in Tweaks)
+                t.Commit();
             _isModified = false;
             OnPropertyChanged(nameof(IsModified));
             OnPropertyChanged(nameof(SummaryText));

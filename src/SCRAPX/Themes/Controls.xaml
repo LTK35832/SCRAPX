@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     xmlns:ctl="clr-namespace:SCRAPX.Controls">
 
     <!-- ===== Иконка (IconView) ===== -->
@@ -630,8 +631,17 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <TextBlock Text="{TemplateBinding Content}" Foreground="{StaticResource Brush.TextSecondary}"
-                               FontSize="{StaticResource FontSize.Small}"/>
+                    <Border Background="Transparent">
+                        <ContentPresenter>
+                            <ContentPresenter.Resources>
+                                <!-- Текст в кнопке рисуется вторичным цветом; другой контент (например, готовый TextBlock) показывается как есть -->
+                                <DataTemplate DataType="{x:Type sys:String}">
+                                    <TextBlock Text="{Binding}" Foreground="{StaticResource Brush.TextSecondary}"
+                                               FontSize="{StaticResource FontSize.Small}"/>
+                                </DataTemplate>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

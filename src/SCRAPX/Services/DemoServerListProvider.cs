@@ -17,6 +17,16 @@ public sealed class DemoServerListProvider : IServerListProvider
 
     public string SourceName => "DEMO DATA";
 
+    public bool IsLive => false;
+
+    public bool HistoryCoversWeek => false;
+
+    public Task<ServerListResult> GetServersAsync(ServerQuery query, CancellationToken cancellationToken)
+        => Task.FromResult(new ServerListResult(GetServers(), _time.GetUtcNow(), false));
+
+    public Task<IReadOnlyList<int>> GetOnlineHistoryAsync(ServerInfo server, CancellationToken cancellationToken)
+        => Task.FromResult(server.OnlineHistory);
+
     public IReadOnlyList<ServerInfo> GetServers()
     {
         DateTimeOffset now = _time.GetUtcNow();

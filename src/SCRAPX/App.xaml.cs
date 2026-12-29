@@ -25,17 +25,29 @@ public partial class App : Application
 
         // Простая ручная сборка зависимостей: для текущего размера проекта DI-контейнер не нужен.
         var notifications = new NotificationService();
-        var profiles = new DemoGraphicsProfileProvider();
+        var profiles = new GraphicsCatalog();
         var drops = new DemoDropsProvider();
-        var servers = new DemoServerListProvider();
+        var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd($"SCRAPX/{AppInfo.Version}");
+        var serverSettings = new ServerSettingsStore(Path.Combine(AppPaths.DataDir, "server_settings.json"));
+        var onlineHistory = new OnlineHistoryStore(Path.Combine(AppPaths.DataDir, "history.json"));
+        var servers = new CachingServerListProvider(
+            new SwitchingServerListProvider(
+                serverSettings,
+                new BattleMetricsServerListProvider(http, null, () => serverSettings.BattleMetricsToken),
+                new SteamServerListProvider(http, serverSettings, onlineHistory)),
+            new ServerListCache(Path.Combine(AppPaths.DataDir, "servers_cache.json")));
+        var favorites = new FavoritesStore(Path.Combine(AppPaths.DataDir, "favorites.json"));
+        var connector = new SteamServerConnector(new ShellUrlLauncher(), new WpfClipboardService());
         var bindings = new DemoBindingsProvider();
         var accounts = new AccountService(new BrowserLocator(), AppPaths.DataDir);
         var main = new MainViewModel(
             notifications,
-            () => new GraphicsViewModel(profiles, notifications),
+            () => new GraphicsViewModel(profiles, notifications, new GameConfigService(new GameRunningProbe(), AppPaths.DataDir), GameConfigService.FindCfgDirectory),
+            () => new OptimizationViewModel(new GameConfigService(new GameRunningProbe(), AppPaths.DataDir), GameConfigService.FindCfgDirectory, notifications),
             () => new DropsViewModel(drops, accounts, notifications),
             () => new BindsViewModel(bindings, notifications),
-            () => new ServersViewModel(servers, notifications),
+            () => new ServersViewModel(servers, notifications, connector, null, favorites, new IcmpPingService(), serverSettings),
             () => new TweaksViewModel(new GameConfigService(new GameRunningProbe(), AppPaths.DataDir), GameConfigService.FindCfgDirectory, notifications));
 
         new MainWindow(main).Show();

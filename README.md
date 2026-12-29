@@ -1,4 +1,4 @@
-# SCRAPX 0.5.4 BETA
+# SCRAPX 0.7.3 BETA
 
 A native Windows utility for RUST players. Built with C# / .NET 8 / WPF / MVVM. No WebView, no Electron.
 
@@ -27,3 +27,12 @@ Put asset files into `src/SCRAPX/Assets/`.
 ## Performance
 
 No background timers, polling or animations. RAM and CPU measurements have not been done yet.
+
+## Server list source (0.7.1)
+
+The SERVERS tab needs a data source. BattleMetrics made its API paid in July 2026, so SCRAPX uses Steam by default:
+
+- **Steam (free):** create a personal Steam Web API key at https://steamcommunity.com/dev/apikey (domain: `localhost`) and paste it into SERVERS > SOURCE. Gives players, slots, last wipe, group limit, type and wipe cycle. Rates and BP wipe are guessed from the server title. The online chart is built locally from your own refreshes.
+- **BattleMetrics (optional, paid):** paste a token to get the full 7-day chart and next wipe.
+
+Keys are stored on your PC in `%APPDATA%\SCRAPX\server_settings.json` in plain text (not encrypted). Never share them.

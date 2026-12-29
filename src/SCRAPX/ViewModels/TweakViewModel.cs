@@ -11,7 +11,7 @@ public sealed class TweakViewModel : ObservableObject
     private bool _isOn;
     private readonly Action? _changed;
 
-    public TweakViewModel(string title, string description, string command, string onValue, string offValue, bool isVerified, Action? changed = null)
+    public TweakViewModel(string title, string description, string command, string onValue, string? offValue, bool isVerified, Action? changed = null)
     {
         Title = title;
         Description = description;
@@ -30,12 +30,13 @@ public sealed class TweakViewModel : ObservableObject
 
     public string OnValue { get; }
 
-    public string OffValue { get; }
+    /// <summary>Значение при выключении. null: строка команды удаляется из cfg, игра использует своё значение по умолчанию.</summary>
+    public string? OffValue { get; }
 
     /// <summary>false: команда взята из сообщества и ещё не проверена на этой версии игры. Это честно показывается в интерфейсе.</summary>
     public bool IsVerified { get; }
 
-    public string CommandText => $"{Command} {(IsOn ? OnValue : OffValue)}";
+    public string CommandText => IsOn ? $"{Command} {OnValue}" : OffValue is null ? $"{Command} (GAME DEFAULT)" : $"{Command} {OffValue}";
 
     public string VerifiedText => IsVerified ? "" : "UNVERIFIED • COMMAND TAKEN FROM THE COMMUNITY, NOT YET TESTED ON THIS GAME VERSION";
 
@@ -56,9 +57,18 @@ public sealed class TweakViewModel : ObservableObject
     public void Load(bool isOn)
     {
         _isOn = isOn;
+        WasOn = isOn;
         OnPropertyChanged(nameof(IsOn));
         OnPropertyChanged(nameof(CommandText));
     }
 
-    public string Value => IsOn ? OnValue : OffValue;
+    /// <summary>true, если в cfg сейчас стоит наше включённое значение (после загрузки или сохранения). Только такие строки удаляются при выключении.</summary>
+    public bool WasOn { get; private set; }
+
+    /// <summary>Нужно ли что-то писать в cfg: включённое пишется всегда, выключенное с «значением по умолчанию» только если мы его раньше включали.</summary>
+    public bool NeedsWrite => IsOn || OffValue is not null || WasOn;
+
+    public void Commit() => WasOn = IsOn;
+
+    public string? Value => IsOn ? OnValue : OffValue;
 }

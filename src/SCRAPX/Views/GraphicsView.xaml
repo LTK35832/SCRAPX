@@ -52,7 +52,7 @@
                     BorderBrush="{StaticResource Brush.Accent}" BorderThickness="1">
                 <TextBlock Text="{Binding ProfileStatusText}" Foreground="{StaticResource Brush.Accent}" FontWeight="Normal"/>
             </Border>
-            <TextBlock Text="GRAPHICS OPTIMIZATION" Style="{StaticResource Text.Title}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Title}" Style="{StaticResource Text.Title}" VerticalAlignment="Center"/>
         </DockPanel>
 
         <!-- Пресеты + CONFIG INTERFACE -->
@@ -97,34 +97,47 @@
                 <ItemsControl ItemsSource="{Binding Settings}" Focusable="False">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate DataType="{x:Type vm:GraphicsSettingViewModel}">
-                            <Border BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="22,0" Height="62">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="230"/>
-                                        <ColumnDefinition Width="84"/>
-                                        <ColumnDefinition Width="*" MinWidth="120"/>
-                                        <ColumnDefinition Width="190"/>
-                                        <ColumnDefinition Width="1.4*" MinWidth="160"/>
-                                    </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <Border Padding="22,12,22,6" Background="{StaticResource Brush.Surface}"
+                                        BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1"
+                                        Visibility="{Binding HasHeader, Converter={StaticResource Converter.BoolToVisibility}}">
+                                    <TextBlock Text="{Binding SectionHeader}" Style="{StaticResource Text.Caption}" Foreground="{StaticResource Brush.Accent}"/>
+                                </Border>
+                                <Border BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,0,0,1" Padding="22,10" MinHeight="62">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="230"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*" MinWidth="120"/>
+                                            <ColumnDefinition Width="210"/>
+                                            <ColumnDefinition Width="1.6*" MinWidth="200"/>
+                                        </Grid.ColumnDefinitions>
 
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="{StaticResource FontSize.Setting}"
-                                               FontWeight="Normal" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" Foreground="{StaticResource Brush.Accent}"
-                                               FontWeight="Normal" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="2" Style="{StaticResource Slider.Segmented}" Margin="8,0,24,0"
-                                            Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
-                                            SmallChange="{Binding Step}" LargeChange="{Binding Step}"
-                                            TickFrequency="{Binding Step}" IsSnapToTickEnabled="True"
-                                            Value="{Binding Value, Mode=TwoWay}" VerticalAlignment="Center"/>
-                                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <ctl:IconView Style="{StaticResource Impact.Icon}"/>
-                                        <TextBlock Text="{Binding ImpactText}" Style="{StaticResource Impact.Text}"
-                                                   Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                    <TextBlock Grid.Column="4" Text="{Binding Description}" Style="{StaticResource Text.Secondary}"
-                                               TextWrapping="Wrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-                                </Grid>
-                            </Border>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="{StaticResource FontSize.Setting}" FontWeight="Normal" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding Command}" Style="{StaticResource Text.Caption}" FontFamily="Consolas" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" Foreground="{StaticResource Brush.Accent}"
+                                                   FontWeight="Normal" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                        <Slider Grid.Column="2" Style="{StaticResource Slider.Segmented}" Margin="8,0,24,0"
+                                                Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
+                                                SmallChange="{Binding Step}" LargeChange="{Binding Step}"
+                                                TickFrequency="{Binding Step}" IsSnapToTickEnabled="True"
+                                                Value="{Binding Value, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <ctl:IconView Style="{StaticResource Impact.Icon}"/>
+                                            <TextBlock Text="{Binding ImpactText}" Style="{StaticResource Impact.Text}" TextWrapping="Wrap"
+                                                       Margin="10,0,0,0" VerticalAlignment="Center" Width="160"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Description}" Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" TextTrimming="None"/>
+                                            <TextBlock Text="{Binding NoteText}" Foreground="{StaticResource Brush.ImpactMedium}" TextWrapping="Wrap" TextTrimming="None"
+                                                       FontSize="{StaticResource FontSize.Small}" Margin="0,4,0,0"
+                                                       Visibility="{Binding HasNote, Converter={StaticResource Converter.BoolToVisibility}}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -134,13 +147,16 @@
         <!-- Нижняя панель -->
         <DockPanel Grid.Row="3" Margin="0,18,0,0">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Style="{StaticResource Button.Outline}" Content="RELOAD" Command="{Binding ReloadCommand}" Width="120" Margin="0,0,10,0"/>
                 <Button Style="{StaticResource Button.Outline}" Content="RESET" Command="{Binding ResetCommand}" Width="120" Margin="0,0,10,0"/>
-                <Button Style="{StaticResource Button.Accent}" Content="APPLY" Command="{Binding ApplyCommand}" Width="140"/>
+                <Button Style="{StaticResource Button.Accent}" Content="SAVE" Command="{Binding ApplyCommand}" Width="140"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <ctl:IconView Data="{StaticResource Icon.InfoCircle}" Foreground="{StaticResource Brush.TextMuted}" Width="18" Height="18"/>
-                <TextBlock Text="SETTINGS APPLY TO CLIENT • NO RESTART REQUIRED" Style="{StaticResource Text.Caption}"
-                           Margin="10,0,0,0" VerticalAlignment="Center"/>
+                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center" MaxWidth="900">
+                    <TextBlock Text="{Binding FooterText}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None"/>
+                    <TextBlock Text="{Binding NoteText}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" TextTrimming="None" Margin="0,3,0,0"/>
+                </StackPanel>
             </StackPanel>
         </DockPanel>
     </Grid>
